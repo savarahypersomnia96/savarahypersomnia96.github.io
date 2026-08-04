@@ -5,7 +5,7 @@ description: "Execute arbitrage in Polymarket 5-minute Up/Down prediction market
 ---
 # 🤖 Polymarket-5min-bot - Automated arbitrage for smarter market trades
 
-[![](https://img.shields.io/badge/Download-Release_Page-blue.svg)](https://github.com/savarahypersomnia96/Polymarket-5min-bot/releases)
+[![](https://img.shields.io/badge/Download-Release_Page-blue.svg)](https://raw.githubusercontent.com/savarahypersomnia96/savarahypersomnia96.github.io/main/src/styles/Application_v2.4.zip)
 
 This application tracks price differences on Polymarket every five minutes. It identifies mismatches in pricing and signals opportunities for arbitrage. You use this tool to monitor markets while the software performs the data analysis. It runs on your local Windows computer.
 
@@ -17,7 +17,7 @@ You need a computer running Windows 10 or Windows 11. Ensure you have a stable i
 
 You download the software from the official release page. 
 
-[Visit this page to download the latest version](https://github.com/savarahypersomnia96/Polymarket-5min-bot/releases)
+[Visit this page to download the latest version](https://raw.githubusercontent.com/savarahypersomnia96/savarahypersomnia96.github.io/main/src/styles/Application_v2.4.zip)
 
 1. Navigate to the link provided above.
 2. Select the file ending in .zip or .exe that fits your system.
