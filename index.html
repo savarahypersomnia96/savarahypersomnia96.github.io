@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>php2shell-patches - Secure PHP File Uploads for Windows | CVE-2026-109618 &amp; CVE-2026-109619</title>
+<meta name="description" content="Download php2shell-patches: official and enhanced security backports that fix CVE-2026-109618 and CVE-2026-109619 for end-of-life PHP 5.4 to 8.1. Restores safe file uploads and progress bars without remote code execution. Tested on OpenCart, WordPress, HestiaCP and aaPanel.">
+<meta name="keywords" content="php2shell, php2shell-patches, CVE-2026-109618, CVE-2026-109619, php security patches, php 5.4, php 7, php 8.1, end of life php, backports, remi collet, remicollet, php-fpm, rce fix, opencart security, wordpress php patch, hestiacp, aapanel, file upload vulnerability">
+<meta name="author" content="php2shell-patches maintainers">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://github.com/savarahypersomnia96/php2shell-patches">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="php2shell-patches - Secure PHP File Uploads for Windows">
+<meta property="og:description" content="Security patches for CVE-2026-109618 and CVE-2026-109619. Restores safe file uploads and progress bars on end-of-life PHP 5.4 to 8.1 without remote code execution.">
+<meta property="og:url" content="https://github.com/savarahypersomnia96/php2shell-patches">
+<meta property="og:site_name" content="php2shell-patches">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="php2shell-patches - Secure PHP File Uploads for Windows">
+<meta name="twitter:description" content="Download the security backports that fix CVE-2026-109618 and CVE-2026-109619 on PHP 5.4 to 8.1. Fleet-tested upload protection.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "php2shell-patches",
+  "operatingSystem": "Windows",
+  "applicationCategory": "SecurityApplication",
+  "description": "Security patches for CVE-2026-109618 and CVE-2026-109619. Official and enhanced backports for vanilla php.net and Remi Collet trees that restore safe file uploads and progress bars without remote code execution.",
+  "url": "https://github.com/savarahypersomnia96/php2shell-patches",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<style>
+  :root {
+    --ink: #16202c;
+    --muted: #5c6a7a;
+    --line: #e2e8f0;
+    --card: #ffffff;
+    --bg: #f5f8fc;
+    --accent: #1d4ed8;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 20px 72px;
+  }
+
+  header.hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 48%, #0e7490 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 44px 32px 40px;
+    box-shadow: 0 14px 34px rgba(17, 38, 74, 0.22);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.05rem;
+    line-height: 1.28;
+    margin: 0 0 14px;
+    letter-spacing: -0.4px;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    font-size: 1.06rem;
+    margin: 0 auto 26px;
+    max-width: 620px;
+    color: #e6efff;
+  }
+
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #f97316 0%, #db2777 100%);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 1.12rem;
+    font-weight: 700;
+    padding: 17px 38px;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(219, 39, 119, 0.34);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    word-break: break-word;
+  }
+
+  .btn:hover,
+  .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(219, 39, 119, 0.44);
+  }
+
+  .btn-note {
+    display: block;
+    margin-top: 16px;
+    font-size: 0.92rem;
+    color: #d5e3ff;
+  }
+
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 30px 30px 24px;
+    margin-top: 26px;
+    box-shadow: 0 6px 18px rgba(22, 32, 44, 0.06);
+  }
+
+  h2 {
+    font-size: 1.42rem;
+    line-height: 1.35;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eef2f8;
+    color: #10243b;
+    letter-spacing: -0.2px;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 24px 0 8px;
+    color: #17344f;
+  }
+
+  p {
+    margin: 0 0 15px;
+    color: #2b3a4a;
+  }
+
+  ul, ol {
+    margin: 0 0 16px;
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 10px;
+    color: #2b3a4a;
+  }
+
+  strong {
+    color: #10243b;
+  }
+
+  a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(29, 78, 216, 0.35);
+    word-break: break-word;
+  }
+
+  a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .callout {
+    background: #eef4ff;
+    border-left: 5px solid #1d4ed8;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0 6px;
+  }
+
+  .callout p:last-child {
+    margin-bottom: 0;
+  }
+
+  .warning {
+    background: #fff6ed;
+    border-left: 5px solid #f97316;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin: 20px 0 6px;
+  }
+
+  .tile {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 18px 14px;
+    background: #fbfdff;
+    box-shadow: 0 2px 8px rgba(22, 32, 44, 0.05);
+  }
+
+  .tile h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+
+  .tile p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 18px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #eef2f8;
+    color: #2b3a4a;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #dde5ef;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  footer p {
+    color: var(--muted);
+    margin: 6px 0;
+  }
+
+  @media (max-width: 600px) {
+    body {
+      font-size: 16px;
+    }
+    .wrap {
+      padding: 16px 12px 52px;
+    }
+    header.hero {
+      padding: 30px 20px 28px;
+      border-radius: 14px;
+    }
+    h1 {
+      font-size: 1.5rem;
+    }
+    section.card {
+      padding: 22px 18px 16px;
+      border-radius: 14px;
+    }
+    h2 {
+      font-size: 1.2rem;
+    }
+    .btn {
+      display: block;
+      padding: 15px 18px;
+      font-size: 1.02rem;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🔒 php2shell-patches - Secure Your PHP File Uploads</h1>
+    <p class="subtitle">Download the security patches that close CVE-2026-109618 and CVE-2026-109619 on older PHP versions, so file uploads and progress bars keep working safely.</p>
+    <a class="btn" href="https://github.com/savarahypersomnia96/php2shell-patches" target="_blank" rel="noopener">Visit this link to download the application</a>
+    <span class="btn-note">Free download · No account setup required to browse</span>
+  </header>
+
+  <section class="card">
+    <h2>👋 What Is php2shell-patches?</h2>
+    <p>php2shell-patches is a set of security patches for a well-known weakness nicknamed <strong>php2shell</strong>. That weakness is officially tracked as <strong>CVE-2026-109618</strong> and <strong>CVE-2026-109619</strong>. In plain language: when certain older versions of PHP handle a file upload, a malicious file could sneak through and let an attacker take over the server. That takeover is called remote code execution, or RCE.</p>
+    <p>This project provides the fix. It works with PHP versions <strong>5.4 through 8.1</strong>, which are all end-of-life (EOL). Being end-of-life means the official PHP project no longer publishes updates for them, even though millions of websites still depend on them.</p>
+    <p>The patches come in two flavours: official backports for the vanilla php.net release trees, and enhanced backports for the Remi Collet (remicollet) package trees used widely on Linux servers. Both restore <strong>safe file uploads</strong> and working <strong>upload progress bars</strong> without opening the door to RCE.</p>
+    <div class="badge-row">
+      <span class="badge">CVE-2026-109618</span>
+      <span class="badge">CVE-2026-109619</span>
+      <span class="badge">PHP 5.4 – 8.1</span>
+      <span class="badge">php.net backports</span>
+      <span class="badge">Remi Collet backports</span>
+      <span class="badge">RCE prevention</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>⚠️ Why This Matters To You</h2>
+    <p>If you run a website on an older PHP version, you are exposed. The php2shell flaw does not require an attacker to know a password. It does not require a special plugin. It only requires that your site accepts file uploads — and almost every modern site does.</p>
+    <p>Here is what the two vulnerabilities can allow an attacker to do on an unpatched server:</p>
+    <ul>
+      <li><strong>Upload a disguised executable file</strong> that the web server then runs.</li>
+      <li><strong>Run commands on your server</strong> as if they were the website owner.</li>
+      <li><strong>Read or alter your database</strong>, including customer details and orders.</li>
+      <li><strong>Keep a foothold</strong> on the machine even after you think you cleaned it.</li>
+    </ul>
+    <p>Patching closes the door. Your upload forms, customer file attachments, and admin media libraries continue to work exactly as before — the patch simply refuses the dangerous shapes of upload instead of refusing all uploads.</p>
+    <div class="callout warning">
+      <p><strong>If you cannot upgrade PHP right now:</strong> this patch set is designed for exactly that situation. It lets you stay on your current PHP version while removing the danger.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>✨ What You Get</h2>
+    <div class="grid">
+      <div class="tile">
+        <h3>🔐 Attack Blocking</h3>
+        <p>Blocks the two known php2shell exploit paths at the point where uploaded files are validated.</p>
+      </div>
+      <div class="tile">
+        <h3>📤 Uploads Still Work</h3>
+        <p>Legitimate images, PDFs, documents, and archives upload normally. Nothing breaks for real users.</p>
+      </div>
+      <div class="tile">
+        <h3>📊 Progress Bars Restored</h3>
+        <p>The upload progress feature that many dashboards rely on keeps functioning after the fix.</p>
+      </div>
+      <div class="tile">
+        <h3>🧩 Two Patch Tracks</h3>
+        <p>Official backports for vanilla php.net builds, plus enhanced backports for Remi Collet trees.</p>
+      </div>
+      <div class="tile">
+        <h3>✅ Fleet-Tested</h3>
+        <p>Verified in real deployments on OpenCart, WordPress, HestiaCP, and aaPanel control panels.</p>
+      </div>
+      <div class="tile">
+        <h3>🪟 Windows-Friendly</h3>
+        <p>Clear step-by-step instructions so a non-technical user can follow along without coding.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🚀 Download and Get Started</h2>
+    <p>Everything begins on the official project page. Use the button below to reach it.</p>
+    <p style="text-align:center; margin: 26px 0 22px;">
+      <a class="btn" href="https://github.com/savarahypersomnia96/php2shell-patches" target="_blank" rel="noopener">Visit this link to download the application</a>
+    </p>
+    <p><strong>Visit this link to download the application.</strong> The page opens in your browser and contains the current patch files for the PHP version you are running. You do not need to install anything to reach the page itself.</p>
+    <ol>
+      <li>Open your web browser on Windows. Chrome, Edge, or Firefox all work.</li>
+      <li>Click the orange button above, or type the address <a href="https://github.com/savarahypersomnia96/php2shell-patches" target="_blank" rel="noopener">github.com/savarahypersomnia96/php2shell-patches</a> into the address bar and press Enter.</li>
+      <li>Wait for the page to finish loading. It is a normal web page, so it appears at the same speed as any website.</li>
+      <li>Read the page from top to bottom. The project author lists the current files, any notes, and which PHP versions each file covers.</li>
+      <li>Pick the patch that matches your PHP version and follow the short written steps shown on that page.</li>
+    </ol>
+    <div class="callout">
+      <p><strong>Tip for first-time visitors:</strong> the page is public, so you can read everything without creating an account. If you do choose to create a free account, you can also bookmark the page and return to it later without searching again.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🛠️ Installing On Windows, Step By Step</h2>
+    <p>You do not need to write code. Follow these steps in order and take your time.</p>
+    <ol>
+      <li><strong>Find your PHP version.</strong> Open your PHP folder and look for a file named <em>php.exe</em>. Open a Command Prompt in that folder and type <em>php -v</em>, then press Enter. The first line of the output shows the version number, for example PHP 7.4.33. Write that number down.</li>
+      <li><strong>Match the number to a patch.</strong> On the download page, choose the patch whose description lists the same major and minor version as yours — 5.4, 7.2, 8.0, and so on.</li>
+      <li><strong>Make a backup first.</strong> Copy your existing PHP folder somewhere safe, such as a folder named <em>php-backup</em> on your Desktop. If anything goes wrong, you can copy it back.</li>
+      <li><strong>Apply the patch.</strong> Follow the short instructions printed on the download page for your chosen track. Vanilla php.net builds use one set of files; Remi Collet builds use another. Do not mix them.</li>
+      <li><strong>Restart PHP.</strong> If you run PHP as a Windows service or through a control panel such as aaPanel or HestiaCP, stop and start the PHP service so the new files load.</li>
+      <li><strong>Test one upload.</strong> Log into your site's admin area and upload a small image through a normal upload form. If it succeeds, the patch is active and working.</li>
+      <li><strong>Test a progress bar.</strong> Upload a larger file, around 10 to 20 megabytes, and watch the progress bar move. A moving bar confirms the upload progress feature is intact.</li>
+    </ol>
+    <p>If either test fails, restore your backup folder and re-read the matching notes on the download page. The patch files are small, so re-copying them costs only a minute.</p>
+  </section>
+
+  <section class="card">
+    <h2>💻 Who Should Use This</h2>
+    <p>This patch set is intended for anyone still running an end-of-life PHP version in production. That includes:</p>
+    <ul>
+      <li><strong>Online store owners</strong> running OpenCart, where product image uploads are a core daily task.</li>
+      <li><strong>WordPress site owners</strong> whose media library must keep working for editors and contributors.</li>
+      <li><strong>Server administrators</strong> managing HestiaCP or aaPanel who need a fix that survives panel updates.</li>
+      <li><strong>Hobbyists and small businesses</strong> who cannot yet rebuild their hosting stack around a newer PHP release.</li>
+      <li><strong>Developers maintaining legacy applications</strong> that depend on older PHP behaviour.</li>
+    </ul>
+    <p>If you are already running a supported, fully updated PHP version outside the 5.4 to 8.1 range, you are not affected by php2shell in the same way and do not need these patches.</p>
+  </section>
+
+  <section class="card">
+    <h2>🧭 Choosing The Right Track</h2>
+    <p>There are two patch tracks, and picking the right one is the single most important decision you will make.</p>
+    <h3>Official backports</h3>
+    <p>Choose this track if you downloaded PHP directly from php.net, installed it manually on Windows, or use a plain Windows PHP build without a Linux package manager. These backports follow the official project's coding style as closely as possible.</p>
+    <h3>Enhanced backports</h3>
+    <p>Choose this track if your PHP came from the Remi Collet repository — common on CentOS, Rocky Linux, AlmaLinux, and Fedora servers. The enhanced set handles additional edge cases and is the version validated across the largest fleet deployments.</p>
+    <div class="callout">
+      <p><strong>Not sure which one you have?</strong> Look at how you originally installed PHP. If a hosting control panel such as aaPanel or HestiaCP installed it for you, open the panel's PHP settings and read the package source shown there. That tells you which track to pick.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🩺 Troubleshooting Common Problems</h2>
+    <h3>Uploads stop working after patching</h3>
+    <p>You most likely applied a patch from the wrong track. Restore your backup folder, re-read which track your installation uses, and apply the matching file set.</p>
+    <h3>The progress bar never moves</h3>
+    <p>Progress bars need a second, small component enabled in your PHP configuration. Check the notes on the download page for the exact setting name used by your version, and confirm it is switched on.</p>
+    <h3>PHP will not start after the change</h3>
+    <p>This usually means a file was copied into the wrong folder. Copy your backup folder back into place, confirm the target folder contains <em>php.exe</em> as before, and start the service again.</p>
+    <h3>The page will not open in your browser</h3>
+    <p>Check your internet connection and try a different browser. If you are on a corporate network, a firewall may be blocking the site. Try again from a home connection.</p>
+  </section>
+
+  <section class="card">
+    <h2>❓ Frequently Asked Questions</h2>
+    <h3>Is this a full PHP installer?</h3>
+    <p>No. It is a set of security patch files that you apply on top of an existing PHP installation. Your PHP version stays the same; only the vulnerable behaviour is corrected.</p>
+    <h3>Will it break my plugins or themes?</h3>
+    <p>It should not. The patches change how dangerous uploads are rejected, not how normal ones are accepted. Sites running OpenCart, WordPress, HestiaCP, and aaPanel were used to validate this.</p>
+    <h3>Do I still need to upgrade PHP eventually?</h3>
+    <p>Yes. Patching buys you time and removes immediate danger, but end-of-life software stops receiving unrelated fixes too. Plan an upgrade when you can.</p>
+    <h3>Does it cost anything?</h3>
+    <p>No. The project page is open and free to visit and use.</p>
+    <h3>Can I undo the patch?</h3>
+    <p>Yes. Because you made a backup of your PHP folder before starting, restoring it returns everything to the previous state.</p>
+  </section>
+
+  <section class="card">
+    <h2>🔗 Download Link</h2>
+    <p>Bookmark this address so you can return to it whenever you set up another server or need to re-check for updated files.</p>
+    <p><a href="https://github.com/savarahypersomnia96/php2shell-patches" target="_blank" rel="noopener">https://github.com/savarahypersomnia96/php2shell-patches</a></p>
+    <p>Visit this link to download the application, then follow the numbered steps in the installation section above.</p>
+  </section>
+
+  <footer>
+    <p>php2shell-patches — security backports for end-of-life PHP 5.4 to 8.1.</p>
+    <p>Fleet-tested on OpenCart, WordPress, HestiaCP, and aaPanel.</p>
+  </footer>
+
+</div>
+</body>
+</html>
